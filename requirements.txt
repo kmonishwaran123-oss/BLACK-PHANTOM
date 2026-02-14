@@ -1,0 +1,6 @@
+flask
+google.generativeai
+flask-wtf
+werkzeug
+python-dotenv
+

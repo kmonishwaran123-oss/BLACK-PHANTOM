@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}Upload - BLACK PHANTOM{% endblock %}
+
+{% block content %}
+  <div class="row">
+    <div class="col-md-6">
+      <h4>Upload an image</h4>
+      <form method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+          <input class="form-control" type="file" name="image" accept="image/*" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Mode</label>
+          <select class="form-select" name="mode">
+            <option value="nutrition" {% if mode=='nutrition' %}selected{% endif %}>Nutrition</option>
+            <option value="ingredients" {% if mode=='ingredients' %}selected{% endif %}>Ingredients</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" type="submit">Analyze</button>
+      </form>
+
+      {% if result %}
+        <div class="card mt-4">
+          <div class="card-header">Result</div>
+          <div class="card-body"><pre style="white-space:pre-wrap">{{ result }}</pre></div>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="col-md-6">
+      <h5>Preview</h5>
+      {% if image_path %}
+        <img src="/{{ image_path }}" class="img-fluid border" alt="Uploaded image">
+      {% else %}
+        <div class="text-muted">No image uploaded yet.</div>
+      {% endif %}
+
+      <h5 class="mt-4">History</h5>
+      <ul class="list-group">
+        {% for item in history %}
+          <li class="list-group-item">
+            <strong>{{ item.mode }}</strong> — {{ item.time }}<br>
+            <small class="text-muted">{{ item.filename }}</small><br>
+            <div class="mt-1">{{ item.result }}</div>
+          </li>
+        {% else %}
+          <li class="list-group-item text-muted">No history yet.</li>
+        {% endfor %}
+      </ul>
+      <a class="btn btn-link mt-2" href="/clear-history">Clear history</a>
+    </div>
+  </div>
+{% endblock %}

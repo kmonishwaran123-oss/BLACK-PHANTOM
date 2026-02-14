@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Server Error{% endblock %}
+
+{% block content %}
+  <div class="mt-5">
+    <h1 class="display-5">500 — Server Error</h1>
+    <p>Something went wrong on our end. Please try again later.</p>
+    {% if error %}
+      <details class="mt-3"><summary>Technical details</summary>
+        <pre class="mt-2">{{ error }}</pre>
+      </details>
+    {% endif %}
+    <a class="btn btn-secondary mt-3" href="/">Back to home</a>
+  </div>
+{% endblock %}
